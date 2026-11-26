@@ -18,6 +18,7 @@
                         <tr>
                             <th>Curso</th>
                             <th>Nota</th>
+                            <th>Fecha</th>
                             <th>Estado</th>
                         </tr>
                     </thead>
@@ -32,6 +33,11 @@
                                     <strong>
                                         {{ $nota->valor ?? 'Sin nota' }}
                                     </strong>
+                                </td>
+
+                                {{-- Fecha de la nota --}}
+                                <td>
+                                    {{ $nota->fecha ? \Carbon\Carbon::parse($nota->fecha)->format('d/m/Y') : '-' }}
                                 </td>
 
                                 {{-- Condicional para el badge de estado --}}
