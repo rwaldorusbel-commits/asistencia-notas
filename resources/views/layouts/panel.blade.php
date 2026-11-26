@@ -48,7 +48,7 @@
                 <div class="titulo-menu">{{ __('ui.nav_my_work') }}</div>
                 <a href="{{ route('cursos.index') }}" class="{{ request()->routeIs('cursos.*') ? 'activo' : '' }}">📚 {{ __('ui.nav_courses') }}</a>
                 <a href="{{ route('estudiantes.index') }}" class="{{ request()->routeIs('estudiantes.*') ? 'activo' : '' }}">🧑‍🎓 {{ __('ui.nav_students') }}</a>
-                <a href="{{ route('matriculas.index') }}" class="{{ request()->routeIs('matriculas.*') ? 'activo' : '' }}">📝 {{ __('ui.nav_enrollments') }}</a>
+
                 <a href="{{ route('notas.index') }}">📝 {{ __('ui.nav_grades') }}</a>
 
                 <div class="titulo-menu">{{ __('ui.nav_attendance') }}</div>
