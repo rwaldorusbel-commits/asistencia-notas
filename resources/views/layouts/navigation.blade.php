@@ -42,12 +42,14 @@
     <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <div class="flex justify-between h-16">
             <div class="flex">
+
                 <!-- Logo -->
-                <div class="shrink-0 flex items-center">
-                    <a href="{{ route('dashboard') }}">
-                        <x-application-logo class="block h-9 w-auto fill-current text-gray-800" />
-                    </a>
-                </div>
+               <!-- Logo -->
+<div class="shrink-0 flex items-center">
+    <a href="{{ route('dashboard') }}">
+        <img src="{{ asset('img/logo.png') }}" alt="Logo" class="block h-9 w-auto">
+    </a>
+</div>
 
                 <!-- Enlaces (escritorio) -->
                 <div class="hidden space-x-4 lg:-my-px lg:ms-6 lg:flex">

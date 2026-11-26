@@ -29,6 +29,15 @@ use Illuminate\Support\Facades\Route;
 
 use App\Http\Controllers\NotaController;
 use Illuminate\Support\Facades\Session;
+use App\Http\Controllers\GradoController;
+
+// ... otras rutas
+
+Route::middleware(['auth'])->group(function () {
+    // ... otras rutas
+    Route::resource('grados', GradoController::class);
+    Route::resource('secciones', SeccionController::class);
+});
 
 Route::middleware('guest')->group(function () {
     // ... tus rutas existentes en español ...

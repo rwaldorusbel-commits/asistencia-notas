@@ -7,6 +7,7 @@ use App\Models\Matricula;
 use App\Models\Nota;
 use App\Models\Estudiante;
 use Illuminate\Support\Facades\Auth;
+use Illuminate\Support\Facades\DB;
 
 class EstudiantePanelController extends Controller
 {
@@ -58,5 +59,36 @@ class EstudiantePanelController extends Controller
         $resumen = $asistencias->groupBy('estado')->map->count();
 
         return view('estudiante.asistencia', compact('estudiante', 'asistencias', 'resumen'));
+    }
+
+    // ====================================================================
+    // MÉTODO AGREGADO (TU CÓDIGO UNIFICADO ADENTRO DE LA CLASE)
+    // ====================================================================
+    public function misNotas()
+    {
+        // 1. Obtener el usuario logueado
+                // 1. Obtener el usuario logueado
+        $user = Auth::user();
+
+        // 2. Buscar el estudiante asociado a este usuario
+        $estudiante = \App\Models\Estudiante::where('user_id', $user->id)->first();
+
+        // Si no existe, lo regresamos con un error
+        if (!$estudiante) {
+            return redirect()->route('dashboard')->withErrors(['general' => 'No se encontró tu perfil de estudiante.']);
+        }
+
+        // 3. Buscar sus matrículas
+        $matriculas = \Illuminate\Support\Facades\DB::table('asis_matriculas')
+                        ->where('estudiante_id', $estudiante->id)
+                        ->pluck('id'); // Sacamos solo los IDs de las matrículas
+
+        // 4. Buscar las notas asociadas a esas matrículas
+        $notas = \App\Models\Nota::whereIn('matricula_id', $matriculas)
+                    ->with(['curso', 'periodo']) // Para que traiga los nombres
+                    ->get();
+
+        // 5. Enviar a la vista
+        return view('estudiante.notas', compact('estudiante', 'notas'));
     }
 }

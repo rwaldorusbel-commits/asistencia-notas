@@ -2,13 +2,13 @@
 
 namespace App\Http\Controllers;
 
+use App\Models\Grado;
 use App\Models\Periodo;
 use App\Models\Seccion;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\Schema;
 use Illuminate\Validation\Rule;
-use App\Models\Grado;
 
 class SeccionController extends Controller
 {
@@ -16,7 +16,7 @@ class SeccionController extends Controller
     {
         return [
             'periodo_id' => ['required', 'exists:asis_periodos,id'],
-            'grado_id:'      => ['required', 'string', 'max:60'],
+            'grado_id'   => ['required', 'integer', 'exists:asis_grados,id'],
             'nombre'     => ['required', 'string', 'max:20',
                 Rule::unique('asis_secciones')
                     ->where(fn ($q) => $q->where('periodo_id', request('periodo_id'))
@@ -28,48 +28,39 @@ class SeccionController extends Controller
 
     public function index()
     {
-       $secciones = Seccion::with(['periodo', 'grado'])
-    ->orderByDesc('periodo_id')
-    ->orderBy('grado_id')
-    ->orderBy('nombre')
-    ->paginate(10);
+        $secciones = Seccion::with(['periodo', 'grado'])
+            ->orderByDesc('periodo_id')
+            ->orderBy('grado_id')
+            ->orderBy('nombre')
+            ->paginate(10);
 
         return view('secciones.index', compact('secciones'));
     }
 
-   public function create()
-{
-    return view('secciones.create', [
-        'periodos' => Periodo::orderByDesc('anio')->get(),
-        'grados'   => Grado::orderBy('id')->get(),
-    ]);
-}
+    public function create()
+    {
+        return view('secciones.create', [
+            'periodos' => Periodo::orderByDesc('anio')->get(),
+            'grados'   => Grado::orderBy('id')->get(),
+        ]);
+    }
 
-   public function store(Request $request)
-{
-    $data = $request->validate([
-        'periodo_id' => ['required', 'exists:asis_periodos,id'],
-        'grado_id'   => 'required|integer',
-        'nombre'     => [
-            'required',
-            Rule::unique('asis_secciones', 'nombre')
-                ->where('periodo_id', $request->periodo_id)
-                ->where('grado_id', $request->grado_id),
-        ],
-        'capacidad'  => 'required|integer',
-        'activo'     => 'required|boolean',
-    ]);
+    public function store(Request $request)
+    {
+        $datos = $request->validate($this->reglas());
+        $datos['activo'] = $request->boolean('activo');
 
-    Seccion::create($data);
+        Seccion::create($datos);
 
-    return redirect()->back()->with('success', 'Sección creada');
-}
+        return redirect()->route('secciones.index')->with('ok', 'Sección creada.');
+    }
 
     public function edit(Seccion $seccion)
     {
         return view('secciones.edit', [
             'seccion'  => $seccion,
             'periodos' => Periodo::orderByDesc('anio')->get(),
+            'grados'   => Grado::orderBy('id')->get(),
         ]);
     }
 

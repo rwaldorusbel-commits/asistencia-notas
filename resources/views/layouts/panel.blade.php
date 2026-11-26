@@ -32,6 +32,7 @@
                 <a href="{{ route('periodos.index') }}" class="{{ request()->routeIs('periodos.*') ? 'activo' : '' }}">📅 {{ __('ui.nav_periods') }}</a>
                 <a href="{{ route('cursos.index') }}" class="{{ request()->routeIs('cursos.*') ? 'activo' : '' }}">📚 {{ __('ui.nav_courses') }}</a>
                 <a href="{{ route('notas.index') }}">📒 {{ __('ui.nav_grades') }}</a>
+                <a href="{{ route('grados.index') }}" class="{{ request()->routeIs('grados.*') ? 'activo' : '' }}">🎓 Grados</a>
                 <a href="{{ route('secciones.index') }}" class="{{ request()->routeIs('secciones.*') ? 'activo' : '' }}">🏫 {{ __('ui.nav_sections') }}</a>
                 <a href="{{ route('estudiantes.index') }}" class="{{ request()->routeIs('estudiantes.*') ? 'activo' : '' }}">🧑‍🎓 {{ __('ui.nav_students') }}</a>
                 <a href="{{ route('matriculas.index') }}" class="{{ request()->routeIs('matriculas.*') ? 'activo' : '' }}">📝 {{ __('ui.nav_enrollments') }}</a>
